@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Compagnon 2030 - Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-btn.active { color: #10b981; border-bottom: 2px solid #10b981; }
+        .btn-action { background: linear-gradient(135deg, #10b981, #059669); transition: all 0.3s; }
+        .btn-action:disabled { opacity: 0.3; cursor: not-allowed; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <nav class="fixed bottom-0 left-0 right-0 glass m-4 p-2 flex justify-around items-center z-50 text-[10px] md:text-sm">
+        <button onclick="showTab('home')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-house mb-1"></i>Accueil</button>
+        <button onclick="showTab('islam')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-star-and-crescent mb-1"></i>L'Islam</button>
+        <button onclick="showTab('shahada')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-hand-holding-heart mb-1"></i>Shahada</button>
+        <button onclick="showTab('salat')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-mosque mb-1"></i>Salat</button>
+        <button onclick="showTab('woudou')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-faucet-drip mb-1"></i>Ablutions</button>
+        <button onclick="showTab('dhikr')" class="nav-btn p-2 flex flex-col items-center"><i class="fa-solid fa-beads mb-1"></i>Dhikr</button>
+        <button onclick="showTab('action')" class="nav-btn p-2 flex flex-col items-center text-emerald-400 font-bold"><i class="fa-solid fa-play-circle mb-1"></i>Prière</button>
+    </nav>
+
+    <div class="max-w-2xl mx-auto p-6">
+        
+        <section id="home" class="tab-content active text-center py-10">
+            <h1 class="text-4xl font-bold mb-4">Mon Compagnon <span class="text-emerald-400">2030</span></h1>
+            <p class="text-slate-400 mb-8 leading-relaxed">La première application qui te guide pas à pas dans ta prière avec une voix chaleureuse et un design immersif.</p>
+            <div class="glass p-6 text-left">
+                <h3 class="font-bold mb-2">Ton programme du jour :</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Révision de la Shahada</li>
+                    <li><i class="fa-solid fa-circle text-slate-600 mr-2"></i> Maîtrise des gestes du Ruku</li>
+                    <li><i class="fa-solid fa-circle text-slate-600 mr-2"></i> Prière de la Subh guidée</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="islam" class="tab-content py-6">
+            <h2 class="text-2xl font-bold mb-6">Les 5 Piliers de l'Islam</h2>
+            <div class="space-y-4">
+                <div class="glass p-4 flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold">1. La Shahada</h4>
+                        <p class="text-xs text-slate-400">La profession de foi</p>
+                    </div>
+                    <button onclick="playAudio('https://limamvirtuel.com/audio/piliers1.mp3')" class="p-3 bg-emerald-500/20 rounded-full text-emerald-400"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+                <div class="glass p-4 flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold">2. La Salat</h4>
+                        <p class="text-xs text-slate-400">Les 5 prières quotidiennes</p>
+                    </div>
+                    <button onclick="playAudio('https://limamvirtuel.com/audio/piliers2.mp3')" class="p-3 bg-emerald-500/20 rounded-full text-emerald-400"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+                </div>
+        </section>
+
+        <section id="action" class="tab-content py-6">
+            <h2 class="text-2xl font-bold mb-2">Prêt pour la Salat ?</h2>
+            <p class="text-slate-400 text-sm mb-6">Valide ta préparation avant de lancer l'audio guidé.</p>
+            
+            <div class="glass p-6 space-y-4 mb-6">
+                <label class="flex items-center space-x-4 cursor-pointer">
+                    <input type="checkbox" onchange="checkPrepa()" class="prepa-check w-5 h-5 accent-emerald-500">
+                    <span>Tapis propre et orienté Qibla</span>
+                </label>
+                <label class="flex items-center space-x-4 cursor-pointer">
+                    <input type="checkbox" onchange="checkPrepa()" class="prepa-check w-5 h-5 accent-emerald-500">
+                    <span>Ablutions faites</span>
+                </label>
+                <label class="flex items-center space-x-4 cursor-pointer">
+                    <input type="checkbox" onchange="checkPrepa()" class="prepa-check w-5 h-5 accent-emerald-500">
+                    <span>Intention (Niyya) formulée</span>
+                </label>
+            </div>
+
+            <button id="prierBtn" disabled onclick="lancerSequencePriere()" class="btn-action w-full py-4 rounded-2xl font-bold text-lg shadow-xl mb-4">
+                Lancer la Prière de la Subh
+            </button>
+            <p id="statusPriere" class="text-center text-emerald-400 text-sm hidden animate-pulse">Prière en cours... Suis la voix.</p>
+        </section>
+
+    </div>
+
+    <script>
+        // NAVIGATION
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // AUDIO SIMPLE
+        function playAudio(url) {
+            const audio = new Audio(url);
+            audio.play();
+        }
+
+        // CHECKLIST
+        function checkPrepa() {
+            const checks = document.querySelectorAll('.prepa-check');
+            const btn = document.getElementById('prierBtn');
+            const allChecked = Array.from(checks).every(c => c.checked);
+            btn.disabled = !allChecked;
+        }
+
+        // MOTEUR DE SÉQUENCE DE PRIÈRE
+        function lancerSequencePriere() {
+            const status = document.getElementById('statusPriere');
+            const btn = document.getElementById('prierBtn');
+            btn.innerText = "Allahou Akbar...";
+            status.classList.remove('hidden');
+
+            // LISTE DE TA PLAYLIST (Remplace par tes vrais liens MP3)
+            const playlist = [
+                'https://limamvirtuel.com/audio/takbir.mp3', // Bachir
+                'https://limamvirtuel.com/audio/fatiha.mp3', // Cheikh
+                'https://limamvirtuel.com/audio/sourate_courte.mp3', // Cheikh
+                'https://limamvirtuel.com/audio/ruku_instruction.mp3' // Bachir
+            ];
+
+            let currentTrack = 0;
+            const audioPlayer = new Audio();
+
+            function playNext() {
+                if (currentTrack < playlist.length) {
+                    audioPlayer.src = playlist[currentTrack];
+                    audioPlayer.play();
+                    currentTrack++;
+                } else {
+                    status.innerText = "Prière terminée. Qu'Allah accepte.";
+                    btn.innerText = "Recommencer";
+                }
+            }
+
+            audioPlayer.onended = playNext;
+            playNext();
+        }
+    </script>
+</body>
+</html>
